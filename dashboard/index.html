@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — every protocol accounted, every launch priced</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div>
+        <h1>Token Radar</h1>
+        <p class="tag">Every protocol in the sealed DefiLlama snapshot, accounted for and ranked by the implied value of a launch that has not happened yet.</p>
+      </div>
+      <div class="asof">Snapshot as of <strong id="asof">—</strong><br>Watchlist floor <strong id="floor">—</strong></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="modelstrip" id="modelstrip"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Board controls">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <label class="search">
+      <span class="sr">Search protocols</span>
+      <input id="search" type="search" placeholder="Search name or slug…" autocomplete="off">
+    </label>
+    <label>
+      <span class="sr">Category</span>
+      <select id="category"></select>
+    </label>
+    <label>
+      <span class="sr">Sort by</span>
+      <select id="sort">
+        <option value="rank">Rank (implied value)</option>
+        <option value="odds">Launch odds</option>
+        <option value="ev">Expected value</option>
+        <option value="tvl">TVL</option>
+        <option value="change7d">7d TVL change</option>
+      </select>
+    </label>
+  </section>
+
+  <p class="count" id="count"></p>
+
+  <div class="tablewrap">
+    <table id="board">
+      <thead>
+        <tr>
+          <th class="num">Rank</th>
+          <th>Protocol</th>
+          <th>Segment</th>
+          <th class="num">TVL</th>
+          <th class="num">7d</th>
+          <th>Launch odds</th>
+          <th class="num">Implied value</th>
+          <th class="num">EV / farmer</th>
+          <th class="num">Farm cost</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <section class="method" id="method"></section>
+
+  <footer>
+    <p>“Records no token” is DefiLlama’s record in the sealed snapshot, never proof a protocol has none.
+    Implied value is this board’s claim about what a launch would be worth if the record stayed as it is —
+    not a prediction that a token will be issued, and not financial advice.</p>
+  </footer>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Protocol detail">
+  <button class="close" id="close" aria-label="Close detail">×</button>
+  <div id="detail"></div>
+</aside>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
