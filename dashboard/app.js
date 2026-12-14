@@ -149,6 +149,34 @@
     $('drawer').hidden = false;
     $('scrim').hidden = false;
     $('drawer').scrollTop = 0;
+    var copyBtn = document.createElement('button');
+    copyBtn.className = 'copy-plan';
+    copyBtn.textContent = 'Copy farm plan';
+    copyBtn.addEventListener('click', function () {
+      var text = r.name + ' farm plan\n' + r.steps.map(function (s, i) {
+        return (i + 1) + '. ' + s;
+      }).join('\n');
+      function done() {
+        copyBtn.textContent = 'Copied';
+        copyBtn.classList.add('done');
+        setTimeout(function () {
+          copyBtn.textContent = 'Copy farm plan';
+          copyBtn.classList.remove('done');
+        }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) { /* clipboard unavailable */ }
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+    $('detail').appendChild(copyBtn);
   }
   function closeDetail() { $('drawer').hidden = true; $('scrim').hidden = true; }
   $('close').addEventListener('click', closeDetail);
