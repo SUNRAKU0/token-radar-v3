@@ -184,6 +184,19 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDetail(); });
 
   $('search').addEventListener('input', function (e) { state.query = e.target.value; render(); });
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' ||
+      (e.target && e.target.isContentEditable);
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      $('search').focus();
+    } else if (e.key === 'Escape' && document.activeElement === $('search') && $('search').value) {
+      $('search').value = '';
+      state.query = '';
+      render();
+    }
+  });
   $('category').addEventListener('change', function (e) { state.category = e.target.value; render(); });
   $('sort').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
 
